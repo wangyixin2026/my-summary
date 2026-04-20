@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>开发环境配置总结 - 王奕鑫</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            color: #0366d6;
+            border-bottom: 2px solid #0366d6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #24292e;
+            margin-top: 30px;
+        }
+        code {
+            background-color: #e1e4e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+        }
+        pre {
+            background-color: #24292e;
+            color: #f6f8fa;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+        }
+        .note {
+            background-color: #fff3d4;
+            border-left: 4px solid #f66a0a;
+            padding: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>开发环境配置总结</h1>
+    <p>作者：王奕鑫 | 日期：2026年4月20日</p >
+
+    <h2>一、在 VS Code 中初始化本地 Git 仓库</h2>
+    <ol>
+        <li>打开你的项目文件夹（如 D:\新建文件夹\ai_spaces）。</li>
+        <li>点击“源代码管理”图标（分支图案）。</li>
+        <li>点击“初始化仓库”。→ 此时 VS Code 会在项目根目录创建隐藏的 .git 文件夹。</li>
+    </ol>
+
+    <h2>二、配置 Git 用户信息（必须）</h2>
+    <p>打开 VS Code 终端（Ctrl + `），输入以下命令（替换成自己的名字和邮箱）：</p >
+    <pre><code>git config --global user.name "wangyixin2026"
+git config --global user.email "3900543577@qq.com"</code></pre>
+    <p>验证配置：</p >
+    <pre><code>git config --global --list</code></pre>
+    <p>应能看到 user.name 和 user.email。</p >
+
+    <h2>三、提交本地代码到本地仓库</h2>
+    <ol>
+        <li>在“源代码管理”面板中，所有未跟踪的文件会显示在“更改”区域。</li>
+        <li>在 Message 输入框中写一句说明，例如“第一次提交”。</li>
+        <li>按 Ctrl + Enter 或点击 Commit 按钮。→ 文件被提交到本地仓库（此时尚未上传到 GitHub）。</li>
+    </ol>
+
+    <h2>四、在 GitHub 上创建一个空仓库</h2>
+    <ol>
+        <li>登录 GitHub，点击右上角 + → New repository。</li>
+        <li>输入仓库名（如 my-summary）。</li>
+        <li>不要勾选“Add a README file”，保持空仓库。</li>
+        <li>点击 Create repository。</li>
+    </ol>
+
+    <h2>五、关联本地仓库与 GitHub 远程仓库</h2>
+    <p>在终端中执行：</p >
+    <pre><code>git remote add origin https://github.com/wangyixin2026/my-summary.git</code></pre>
+
+    <h2>六、推送代码到 GitHub</h2>
+    <pre><code>git push -u origin main</code></pre>
+
+    <h2>七、处理身份验证（首次推送）</h2>
+    <p>首次推送时，Git 会要求授权访问 GitHub 账户：</p >
+    <ol>
+        <li>终端中会弹出选项，选择 “Sign in with your browser”（按 1 回车）。</li>
+        <li>浏览器自动打开 GitHub 授权页面，点击 Authorize。</li>
+        <li>接着弹出 Git Credential Manager 授权窗口，点击 Authorize git-ecosystem。</li>
+        <li>授权成功后，浏览器显示 Authentication Succeeded，可以关闭页面。</li>
+        <li>回到 VS Code 终端，推送自动完成。</li>
+    </ol>
+
+    <h2>八、验证上传成功</h2>
+    <ol>
+        <li>刷新 GitHub 上的仓库页面（https://github.com/wangyixin2026/my-summary）。</li>
+        <li>应该能看到你本地的所有文件和文件夹。</li>
+    </ol>
+
+    <h2>九、日常更新代码的流程</h2>
+    <ol>
+        <li>在“源代码管理”面板中查看变更。</li>
+        <li>在 Message 输入框中写本次修改的说明（如“修复了登录 bug”）。</li>
+        <li>按 Ctrl + Enter 提交（本地）。</li>
+        <li>点击 ... → “推送” 或 “同步更改”，一键上传到 GitHub。</li>
+    </ol>
+
+    <div class="note">
+        <strong>🎉 总结</strong><br>
+        通过以上步骤，你成功将本地代码推送到了 GitHub，并学会了日常更新流程。这个网页就是使用 GitHub Pages 部署的静态页面，老师可以通过链接访问。
+    </div>
+</body>
+</html>
